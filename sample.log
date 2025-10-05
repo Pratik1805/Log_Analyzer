@@ -1,0 +1,24 @@
+2025-10-02 09:12:45,678 INFO [webserver] [pid:3421] Starting HTTP server on port 8080
+2025-10-02 09:12:45,679 DEBUG [config] [pid:3421] Loaded configuration from /etc/myapp/config.yaml
+2025-10-02 09:12:45,689 INFO [database] [pid:3421] Connecting to PostgreSQL at 127.0.0.1:5432
+2025-10-02 09:12:45,902 INFO [database] [pid:3421] Successfully connected to database myapp_prod
+2025-10-02 09:12:46,012 INFO [auth] [pid:3421] User 'admin' logged in successfully from 192.168.1.15
+2025-10-02 09:12:46,023 WARNING [auth] [pid:3421] Failed login attempt for user 'john' from 192.168.1.45
+2025-10-02 09:12:46,024 WARNING [auth] [pid:3421] Failed login attempt for user 'john' from 192.168.1.45
+2025-10-02 09:12:47,102 INFO [payment] [pid:3421] Payment transaction started: txn_id=TXN12345 amount=299.99
+2025-10-02 09:12:47,305 ERROR [payment] [pid:3421] Payment gateway timeout for txn_id=TXN12345
+2025-10-02 09:12:47,310 INFO [payment] [pid:3421] Retrying payment transaction: txn_id=TXN12345 attempt=2
+2025-10-02 09:12:47,712 INFO [payment] [pid:3421] Payment transaction successful: txn_id=TXN12345
+2025-10-02 09:12:48,015 INFO [api] [pid:3421] GET /api/v1/users 200 45ms
+2025-10-02 09:12:48,018 INFO [api] [pid:3421] POST /api/v1/orders 201 120ms
+2025-10-02 09:12:48,025 DEBUG [cache] [pid:3421] Cache miss for key=user:12345
+2025-10-02 09:12:48,028 INFO [cache] [pid:3421] Cache updated for key=user:12345
+2025-10-02 09:12:48,532 WARNING [disk] [pid:3421] Disk usage exceeded 85% on /dev/sda1
+2025-10-02 09:12:49,018 INFO [scheduler] [pid:3421] Scheduled job 'cleanup_sessions' executed successfully
+2025-10-02 09:12:50,222 ERROR [api] [pid:3421] Unhandled exception in /api/v1/orders: KeyError('product_id')
+2025-10-02 09:12:50,224 DEBUG [traceback] [pid:3421] Traceback (most recent call last):
+2025-10-02 09:12:50,224 DEBUG [traceback] [pid:3421]   File "/app/api/orders.py", line 47, in create_order
+2025-10-02 09:12:50,224 DEBUG [traceback] [pid:3421]     product_id = request['product_id']
+2025-10-02 09:12:50,224 DEBUG [traceback] [pid:3421] KeyError: 'product_id'
+2025-10-02 09:12:51,444 CRITICAL [database] [pid:3421] Database connection lost! Reconnecting...
+2025-10-02 09:12:52,012 FATAL [database] [pid:3421] Database not reachable after 5 retries. Shutting down service.
